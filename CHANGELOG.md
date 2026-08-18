@@ -7,8 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-08-18
+
 ### Changed
 
 - Updated eframe and egui from 0.35.0 to 0.36.1, egui Code Editor from 0.3.7 to 0.4.1, and UUID from 1.24.0 to 1.24.1.
 - Raised the minimum supported Rust version from 1.92 to 1.95 to match eframe and egui 0.36.1.
 - Adapted syntax highlighting to the egui Code Editor 0.4 API without changing generated CLI behavior.
+
+[Unreleased]: https://github.com/Feriixu/clap_cli_maker/compare/v1.0.3...HEAD
+[1.0.3]: https://github.com/Feriixu/clap_cli_maker/releases/tag/v1.0.3
