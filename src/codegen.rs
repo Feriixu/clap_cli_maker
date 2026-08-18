@@ -9,8 +9,8 @@ const RUST_KEYWORDS: &[&str] = &[
     "as", "break", "const", "continue", "crate", "dyn", "else", "enum", "extern", "false", "fn",
     "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref",
     "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe",
-    "use", "where", "while", "async", "await", "abstract", "become", "box", "do", "final",
-    "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try",
+    "use", "where", "while", "async", "await", "abstract", "become", "box", "do", "final", "macro",
+    "override", "priv", "typeof", "unsized", "virtual", "yield", "try",
 ];
 
 fn normalize_field_ident(raw: &str) -> String {
@@ -18,7 +18,11 @@ fn normalize_field_ident(raw: &str) -> String {
     if s.is_empty() {
         s = "field".to_string();
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s = format!("_{s}");
     }
     if RUST_KEYWORDS.contains(&s.as_str()) {
@@ -286,7 +290,11 @@ fn normalize_variant_ident(raw: &str) -> String {
     if s.is_empty() {
         s = "Variant".to_string();
     }
-    if s.chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) {
+    if s.chars()
+        .next()
+        .map(|c| c.is_ascii_digit())
+        .unwrap_or(false)
+    {
         s = format!("_{s}");
     }
     s
@@ -350,9 +358,10 @@ fn gen_field(arg: &ArgDef, scope: &str, siblings: &[ArgDef], ctx: &mut Ctx) -> S
         }
     }
     if let Some(dv) = &arg.default_value
-        && !dv.trim().is_empty() {
-            parts.push(format!("default_value = {:?}", dv));
-        }
+        && !dv.trim().is_empty()
+    {
+        parts.push(format!("default_value = {:?}", dv));
+    }
     push_env(arg, &mut parts, ctx);
     push_conflicts(arg, siblings, &mut parts);
     if arg.multiple && arg.required {
@@ -433,12 +442,15 @@ pub fn format_source(src: &str) -> String {
     };
 
     if let Some(mut stdin) = child.stdin.take()
-        && stdin.write_all(src.as_bytes()).is_err() {
-            return src.to_string();
-        }
+        && stdin.write_all(src.as_bytes()).is_err()
+    {
+        return src.to_string();
+    }
 
     match child.wait_with_output() {
-        Ok(output) if output.status.success() => String::from_utf8_lossy(&output.stdout).into_owned(),
+        Ok(output) if output.status.success() => {
+            String::from_utf8_lossy(&output.stdout).into_owned()
+        }
         _ => src.to_string(),
     }
 }

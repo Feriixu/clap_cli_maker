@@ -29,9 +29,10 @@ pub fn list_projects() -> Vec<Project> {
             let path = entry.path();
             if path.extension().and_then(|e| e.to_str()) == Some("json")
                 && let Ok(text) = fs::read_to_string(&path)
-                    && let Ok(project) = serde_json::from_str::<Project>(&text) {
-                        projects.push(project);
-                    }
+                && let Ok(project) = serde_json::from_str::<Project>(&text)
+            {
+                projects.push(project);
+            }
         }
     }
     projects.sort_by_key(|p| p.name.to_lowercase());
@@ -44,8 +45,7 @@ pub fn project_path(project: &Project) -> PathBuf {
 
 pub fn save_project(project: &Project) -> io::Result<()> {
     ensure_dir(&projects_dir())?;
-    let text = serde_json::to_string_pretty(project)
-        .map_err(io::Error::other)?;
+    let text = serde_json::to_string_pretty(project).map_err(io::Error::other)?;
     fs::write(project_path(project), text)
 }
 

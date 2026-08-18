@@ -80,9 +80,10 @@ pub fn show(ui: &mut egui::Ui, state: &mut EditorState) -> Option<Action> {
                 state.save();
             }
             if ui.button("Open project folder").clicked()
-                && let Err(e) = storage::open_projects_folder() {
-                    state.status = Some(format!("Couldn't open folder: {e}"));
-                }
+                && let Err(e) = storage::open_projects_folder()
+            {
+                state.status = Some(format!("Couldn't open folder: {e}"));
+            }
             if let Some(status) = state.status.clone() {
                 ui.label(egui::RichText::new(status).weak());
             }
@@ -108,7 +109,14 @@ pub fn show(ui: &mut egui::Ui, state: &mut EditorState) -> Option<Action> {
                         Selection::Group(_) => None,
                     };
                     let mut ops: Vec<TreeOp> = Vec::new();
-                    render_tree(ui, &state.project.root, selected_command, 0, root_id, &mut ops);
+                    render_tree(
+                        ui,
+                        &state.project.root,
+                        selected_command,
+                        0,
+                        root_id,
+                        &mut ops,
+                    );
                     apply_tree_ops(state, ops);
                 });
 
@@ -176,16 +184,18 @@ pub fn show(ui: &mut egui::Ui, state: &mut EditorState) -> Option<Action> {
                         .with_fontsize(13.0);
                     let syntax = egui_code_editor::Syntax::rust();
                     let egui_ctx = ui.ctx().clone();
-                    let mut layouter = move |ui: &egui::Ui, text: &dyn egui::TextBuffer, wrap_width: f32| {
-                        let (mut job, _links) = egui_code_editor::highlighting::highlight(
-                            &egui_ctx,
-                            &highlighter,
-                            text.as_str(),
-                            &syntax,
-                        );
-                        job.wrap = egui::text::TextWrapping::wrap_at_width(wrap_width);
-                        ui.fonts_mut(|f| f.layout_job(job))
-                    };
+                    let mut layouter =
+                        move |ui: &egui::Ui, text: &dyn egui::TextBuffer, wrap_width: f32| {
+                            let (mut job, _links, _tokens) =
+                                egui_code_editor::highlighting::highlight(
+                                    &egui_ctx,
+                                    &highlighter,
+                                    text.as_str(),
+                                    &syntax,
+                                );
+                            job.wrap = egui::text::TextWrapping::wrap_at_width(wrap_width);
+                            ui.fonts_mut(|f| f.layout_job(job))
+                        };
                     ui.add(
                         egui::TextEdit::multiline(&mut display)
                             .font(egui::TextStyle::Monospace)
@@ -246,7 +256,10 @@ fn render_tree(
         } else {
             node.name.clone()
         };
-        if ui.selectable_label(selected == Some(node.id), label).clicked() {
+        if ui
+            .selectable_label(selected == Some(node.id), label)
+            .clicked()
+        {
             ops.push(TreeOp::Select(node.id));
         }
     });
@@ -327,7 +340,11 @@ fn render_properties(
     is_root: bool,
     groups: &[(Uuid, String)],
 ) {
-    ui.heading(if is_root { "Root command" } else { "Subcommand" });
+    ui.heading(if is_root {
+        "Root command"
+    } else {
+        "Subcommand"
+    });
 
     egui::Grid::new("node_meta")
         .num_columns(2)
@@ -399,7 +416,11 @@ fn render_group_properties(ui: &mut egui::Ui, group: &mut FlattenGroup) {
     render_args_list(ui, &mut group.args);
 }
 
-fn render_flatten_refs(ui: &mut egui::Ui, flattens: &mut Vec<FlattenRef>, groups: &[(Uuid, String)]) {
+fn render_flatten_refs(
+    ui: &mut egui::Ui,
+    flattens: &mut Vec<FlattenRef>,
+    groups: &[(Uuid, String)],
+) {
     ui.separator();
     ui.heading("Flattened arg groups");
     if groups.is_empty() {
@@ -588,7 +609,9 @@ fn render_arg(ui: &mut egui::Ui, arg: &mut ArgDef, siblings: &[(Uuid, String)]) 
                             let mut short_text =
                                 arg.short_char.map(|c| c.to_string()).unwrap_or_default();
                             if ui
-                                .add(egui::TextEdit::singleline(&mut short_text).desired_width(20.0))
+                                .add(
+                                    egui::TextEdit::singleline(&mut short_text).desired_width(20.0),
+                                )
                                 .changed()
                             {
                                 arg.short_char = short_text.chars().next();
@@ -644,7 +667,8 @@ fn render_arg(ui: &mut egui::Ui, arg: &mut ArgDef, siblings: &[(Uuid, String)]) 
             }
         });
 
-        let others: Vec<&(Uuid, String)> = siblings.iter().filter(|(id, _)| *id != arg.id).collect();
+        let others: Vec<&(Uuid, String)> =
+            siblings.iter().filter(|(id, _)| *id != arg.id).collect();
         ui.collapsing("Conflicts with", |ui| {
             if others.is_empty() {
                 ui.label("No other args in this list yet.");

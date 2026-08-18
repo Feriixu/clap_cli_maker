@@ -24,7 +24,11 @@ pub struct Project {
 impl Project {
     pub fn new(name: String) -> Self {
         let bin_name = name.to_pascal_case().to_lowercase();
-        let bin_name = if bin_name.is_empty() { "cli".to_string() } else { bin_name };
+        let bin_name = if bin_name.is_empty() {
+            "cli".to_string()
+        } else {
+            bin_name
+        };
         Project {
             id: Uuid::new_v4(),
             root: CommandNode::new_root(&bin_name),

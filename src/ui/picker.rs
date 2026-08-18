@@ -37,9 +37,10 @@ pub fn show(ui: &mut egui::Ui, state: &mut PickerState) -> Option<Action> {
 
         ui.horizontal(|ui| {
             if ui.button("Open projects folder").clicked()
-                && let Err(e) = storage::open_projects_folder() {
-                    state.error = Some(format!("Couldn't open folder: {e}"));
-                }
+                && let Err(e) = storage::open_projects_folder()
+            {
+                state.error = Some(format!("Couldn't open folder: {e}"));
+            }
             if ui.button("Refresh").clicked() {
                 state.projects = storage::list_projects();
                 state.error = None;
