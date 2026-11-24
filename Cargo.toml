@@ -8,6 +8,7 @@ license = "GPL-3.0-or-later"
 keywords = ["clap", "cli", "codegen", "gui", "egui"]
 repository = "https://github.com/Feriixu/clap_cli_maker"
 categories = ["gui", "development-tools", "command-line-interface"]
+exclude = [".idea/", "graft/"]
 
 [dependencies]
 dirs = "7.0.0"
