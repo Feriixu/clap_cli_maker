@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the desktop GUI stack to eframe and egui 0.37.0 and egui Code Editor 0.5.0, keeping the existing GitHub Dark code preview.
+- Updated `dirs` to 7.0.0, `serde_json` to 1.0.154, and UUID to 1.29.3, along with compatible transitive dependencies. The minimum supported Rust version remains 1.95.
+
 ## [1.0.3] - 2026-08-18
 
 ### Changed

@@ -179,8 +179,12 @@ pub fn show(ui: &mut egui::Ui, state: &mut EditorState) -> Option<Action> {
                     let mut display = state.cached_code.clone();
                     let theme = egui_code_editor::ColorTheme::GITHUB_DARK;
                     theme.modify_style(ui, 13.0);
+                    static HIGHLIGHT_THEME: std::sync::LazyLock<egui_code_editor::Color32Theme> =
+                        std::sync::LazyLock::new(|| {
+                            egui_code_editor::ColorTheme::GITHUB_DARK.into()
+                        });
                     let highlighter = egui_code_editor::CodeEditor::default()
-                        .with_theme(theme)
+                        .with_theme(&HIGHLIGHT_THEME)
                         .with_fontsize(13.0);
                     let syntax = egui_code_editor::Syntax::rust();
                     let egui_ctx = ui.ctx().clone();

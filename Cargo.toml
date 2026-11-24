@@ -10,12 +10,12 @@ repository = "https://github.com/Feriixu/clap_cli_maker"
 categories = ["gui", "development-tools", "command-line-interface"]
 
 [dependencies]
-dirs = "6.0.0"
-eframe = "0.36.1"
-egui = "0.36.1"
-egui_code_editor = "0.4.1"
+dirs = "7.0.0"
+eframe = "0.37.0"
+egui = "0.37.0"
+egui_code_editor = "0.5.0"
 heck = "0.5.0"
 opener = "0.8.5"
 serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.151"
-uuid = { version = "1.24.1", features = ["v4", "serde"] }
+serde_json = "1.0.154"
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
